@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Logo placeholder de "El Cielo RP" — inspirado en el logo oficial (castillo de nubes).
+     REEMPLAZA este archivo por tu PNG real: guárdalo como /assets/logo.png
+     y en index.html cambia los src="assets/logo.svg" por src="assets/logo.png". -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="skyBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%"  stop-color="#7FC8F8" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#2E9CE6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#1976C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"  stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CFEBFB"/>
+    </linearGradient>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="starGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Halo celeste -->
+  <circle cx="200" cy="185" r="170" fill="url(#skyBg)"/>
+
+  <!-- Torres del castillo -->
+  <g fill="url(#cloudGrad)" filter="url(#softGlow)">
+    <!-- torre izquierda -->
+    <polygon points="100,115 115,75 130,115"/>
+    <rect x="100" y="115" width="30" height="60" rx="6"/>
+    <!-- torre izq-centro -->
+    <polygon points="138,105 153,55 168,105"/>
+    <rect x="138" y="105" width="30" height="75" rx="6"/>
+    <!-- torre central -->
+    <polygon points="180,95 200,35 220,95"/>
+    <rect x="180" y="95" width="40" height="95" rx="8"/>
+    <!-- torre der-centro -->
+    <polygon points="232,105 247,55 262,105"/>
+    <rect x="232" y="105" width="30" height="75" rx="6"/>
+    <!-- torre derecha -->
+    <polygon points="270,115 285,75 300,115"/>
+    <rect x="270" y="115" width="30" height="60" rx="6"/>
+  </g>
+
+  <!-- Puerta -->
+  <path d="M188 165 Q188 140 200 140 Q212 140 212 165 L212 195 L188 195 Z" fill="#7FC8F8" opacity="0.9"/>
+
+  <!-- Nube base del castillo -->
+  <g fill="url(#cloudGrad)" filter="url(#softGlow)">
+    <ellipse cx="130" cy="200" rx="45" ry="28"/>
+    <ellipse cx="175" cy="195" rx="40" ry="26"/>
+    <ellipse cx="225" cy="195" rx="42" ry="27"/>
+    <ellipse cx="275" cy="200" rx="45" ry="28"/>
+    <ellipse cx="200" cy="215" rx="115" ry="25"/>
+  </g>
+
+  <!-- Nube inferior envolvente -->
+  <g fill="url(#cloudGrad)" opacity="0.9">
+    <ellipse cx="200" cy="310" rx="170" ry="18"/>
+    <ellipse cx="120" cy="305" rx="40" ry="12"/>
+    <ellipse cx="280" cy="305" rx="40" ry="12"/>
+  </g>
+
+  <!-- Texto El Cielo RP -->
+  <g font-family="'Comic Sans MS', 'Fredoka', cursive" text-anchor="middle" filter="url(#softGlow)">
+    <text x="200" y="285" font-size="42" font-weight="800" fill="#FFFFFF" stroke="#7FC8F8" stroke-width="1.2" letter-spacing="2">EL CIELO RP</text>
+  </g>
+
+  <!-- Estrellas brillantes -->
+  <g fill="#FFFFFF" filter="url(#starGlow)">
+    <path d="M80 90 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+    <path d="M330 80 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+    <path d="M55 170 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z"/>
+    <path d="M355 180 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z"/>
+    <path d="M200 55 l1.8 5 5 1.8 -5 1.8 -1.8 5 -1.8 -5 -5 -1.8 5 -1.8z"/>
+    <circle cx="110" cy="140" r="1.8"/>
+    <circle cx="290" cy="135" r="1.8"/>
+    <circle cx="160" cy="70" r="1.5"/>
+    <circle cx="250" cy="70" r="1.5"/>
+    <circle cx="70" cy="230" r="1.5"/>
+    <circle cx="335" cy="235" r="1.5"/>
+  </g>
+</svg>

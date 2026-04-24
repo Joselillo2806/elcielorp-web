@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Cielo RP — Donde cada historia encuentra su cielo</title>
+  <meta name="description" content="El Cielo RP — Servidor de GTA V Roleplay semi-serio. Una comunidad donde cada historia encuentra su cielo." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.png" />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Cursor personalizado -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ============ CANVAS DE PARTÍCULAS / ESTRELLAS ============ -->
+  <canvas id="particles"></canvas>
+
+  <!-- ============ VIDEO DE FONDO ============ -->
+  <div class="video-bg" aria-hidden="true">
+    <iframe
+      src="https://www.youtube.com/embed/ncZBmKv3q4A?autoplay=1&mute=1&loop=1&playlist=ncZBmKv3q4A&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&playsinline=1&disablekb=1&fs=0"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      title="GTA V background"
+    ></iframe>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <img src="assets/logo.png" alt="El Cielo RP" class="logo-img" />
+        <span class="logo-text">El Cielo <strong>RP</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre">Servidor</a>
+        <a href="#normativas">Normativas</a>
+        <a href="#discord">Discord</a>
+        <a href="#tienda">Tienda</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ LANDING / HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="hero-logo-wrap reveal">
+        <img src="assets/logo.png" alt="Logo El Cielo RP" class="hero-logo" />
+        <div class="logo-halo"></div>
+      </div>
+
+      <h1 class="hero-title reveal">
+        Bienvenido a <span class="gradient-text">El Cielo RP</span>
+      </h1>
+
+      <p class="hero-slogan reveal">
+        Donde cada historia encuentra su cielo. <br/>
+        <span class="slogan-soft">Vive. Sueña. Roleplay entre las nubes.</span>
+      </p>
+
+      <div class="hero-buttons reveal">
+        <a href="#discord" class="btn btn-primary">
+          <i class="fa-solid fa-plane-departure"></i>
+          Unirse al servidor
+        </a>
+        <a href="https://discord.gg/" target="_blank" rel="noopener" class="btn btn-outline">
+          <i class="fa-brands fa-discord"></i>
+          Entrar al Discord
+        </a>
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat">
+          <span class="stat-number" data-count="850">0</span><span>+</span>
+          <p>Miembros activos</p>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="40">0</span><span>+</span>
+          <p>Trabajos únicos</p>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-count="24">0</span><span>/7</span>
+          <p>Servidor online</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Desliza</span>
+      <i class="fa-solid fa-angle-down"></i>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE EL SERVIDOR ============ -->
+  <section class="section" id="sobre">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Sobre Nosotros</span>
+        <h2>Un mundo entre las nubes</h2>
+        <p class="lead">
+          <strong>El Cielo RP</strong> es un servidor de GTA V Roleplay <em>semi-serio</em>,
+          creado por y para jugadores apasionados por contar historias. Aquí tu personaje
+          no es un NPC más: es un alma que escribe su destino en nuestras calles.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-coins"></i></div>
+          <h3>Economía Realista</h3>
+          <p>Ingresos, impuestos, bancos y mercado vivo. Cada peso cuenta y cada decisión financiera transforma tu historia.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3>+40 Trabajos</h3>
+          <p>Legales, ilegales y freelance. Desde mecánico, paramédico o chef, hasta caminos más oscuros si te atreves.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Sistema Legal</h3>
+          <p>Juzgados, abogados, fiscalía y un sistema penitenciario completo. La justicia no siempre es ciega en El Cielo.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-users-line"></i></div>
+          <h3>Facciones Oficiales</h3>
+          <p>Policía, EMS, mecánicos, mafias, cárteles y más. Cada facción con identidad propia y rol profundo.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-house-chimney"></i></div>
+          <h3>Hogares y Negocios</h3>
+          <p>Compra propiedades, abre tu propio negocio y construye un imperio entre las calles de Los Santos.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Staff 24/7</h3>
+          <p>Un equipo comprometido resolviendo tickets, eventos y manteniendo la comunidad sana todos los días.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FACCIONES ============ -->
+  <section class="section factions-section" id="facciones">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Facciones</span>
+        <h2>Las organizaciones del cielo</h2>
+        <p class="lead">Desde la ley hasta las sombras. Únete a una organización y escribe tu legado en Los Santos.</p>
+      </div>
+
+      <div class="factions-grid">
+        <div class="faction-card reveal" style="--fc1:#3B82F6;--fc2:#1D4ED8">
+          <div class="faction-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>LSPD</h3>
+          <span class="faction-tag legal">Facción Legal</span>
+          <p>Protege y sirve. Los guardianes del orden en Los Santos. Rango, jerarquía y procedimiento policial real.</p>
+        </div>
+
+        <div class="faction-card reveal" style="--fc1:#22C55E;--fc2:#15803D">
+          <div class="faction-icon"><i class="fa-solid fa-truck-medical"></i></div>
+          <h3>EMS</h3>
+          <span class="faction-tag legal">Servicios Médicos</span>
+          <p>Entre la vida y la muerte. Los paramédicos de El Cielo no eligen bandos, solo salvan vidas.</p>
+        </div>
+
+        <div class="faction-card reveal" style="--fc1:#F59E0B;--fc2:#B45309">
+          <div class="faction-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>Mecánicos</h3>
+          <span class="faction-tag civil">Facción Civil</span>
+          <p>Los motores de la ciudad. Talleres, grúas y tuning. El cielo también necesita manos que lo mantengan.</p>
+        </div>
+
+        <div class="faction-card reveal" style="--fc1:#8B5CF6;--fc2:#6D28D9">
+          <div class="faction-icon"><i class="fa-solid fa-gavel"></i></div>
+          <h3>Abogacía</h3>
+          <span class="faction-tag legal">Sistema Legal</span>
+          <p>La ley tiene dos filos. Defiende o acusa desde los juzgados con argumentos que cambian destinos.</p>
+        </div>
+
+        <div class="faction-card reveal" style="--fc1:#EF4444;--fc2:#991B1B">
+          <div class="faction-icon"><i class="fa-solid fa-skull"></i></div>
+          <h3>La Familia</h3>
+          <span class="faction-tag criminal">Organización Criminal</span>
+          <p>Sangre y lealtad. Una de las organizaciones más temidas del bajo mundo de Los Santos.</p>
+        </div>
+
+        <div class="faction-card reveal" style="--fc1:#F97316;--fc2:#9A3412">
+          <div class="faction-icon"><i class="fa-solid fa-user-secret"></i></div>
+          <h3>Cártel del Norte</h3>
+          <span class="faction-tag criminal">Organización Criminal</span>
+          <p>Desde las sombras controlan las rutas. El cártel más peligroso opera desde las afueras de la ciudad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NORMATIVAS ============ -->
+  <section class="section section-alt" id="normativas">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Reglamento</span>
+        <h2>Normativas del servidor</h2>
+        <p class="lead">Lee con calma. Respetar las normas es lo que mantiene vivo el cielo.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs reveal">
+        <button class="tab-btn active" data-tab="generales">
+          <i class="fa-solid fa-book"></i> Generales
+        </button>
+        <button class="tab-btn" data-tab="rol">
+          <i class="fa-solid fa-masks-theater"></i> Reglas de Rol
+        </button>
+        <button class="tab-btn" data-tab="policia">
+          <i class="fa-solid fa-shield"></i> Policía
+        </button>
+        <button class="tab-btn" data-tab="ems">
+          <i class="fa-solid fa-truck-medical"></i> EMS
+        </button>
+        <button class="tab-btn" data-tab="mafias">
+          <i class="fa-solid fa-user-secret"></i> Facciones criminales
+        </button>
+      </div>
+
+      <!-- Paneles -->
+      <div class="tab-panels">
+        <div class="tab-panel active" data-panel="generales">
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head"><span>1. Respeto general</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Se exige respeto absoluto OOC entre todos los miembros. No se toleran insultos, discriminación, racismo, sexismo ni acoso.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>2. Prohibido trolleo</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Actos sin sentido como atropellos masivos, gritos OOC o saboteo del rol ajeno están completamente prohibidos.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>3. Uso de modificaciones</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Queda prohibido el uso de cheats, trainers, radares, lanzadores o cualquier mod que dé ventaja injusta.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>4. Edad mínima</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>La edad mínima para ingresar es <strong>15 años</strong>. Se requiere madurez y compromiso con el rol.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>5. Micrófono obligatorio</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>El rol se vive con voz. Se requiere micrófono funcional para comunicarse IC en todo momento.</p></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="rol">
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head"><span>1. Metagaming</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Prohibido usar información OOC en situaciones IC. Lo que ocurre fuera de rol, se queda fuera de rol.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>2. Powergaming</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>No realices acciones imposibles para tu personaje (saltar pisos sin lesión, esquivar balas, curarse solo, etc.).</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>3. Valoración de la vida (VDM)</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Tu personaje debe valorar su vida como lo haría una persona real. Nada de actos suicidas ni ataques sin sentido.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>4. Rol de asaltos</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Los asaltos requieren narrativa, motivo y planificación. Mínimo 3 personas vivas y armadas para iniciar un tiroteo.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>5. Revenge Kill</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Queda prohibido volver al lugar donde tu personaje murió dentro de los 30 minutos siguientes.</p></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="policia">
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head"><span>1. Uso de la fuerza</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>La fuerza letal se usa sólo ante amenaza directa. Prima la negociación y el procedimiento policial correcto.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>2. Lectura de derechos</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Todo detenido debe escuchar sus derechos antes de ser trasladado a comisaría.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>3. Uniforme y conducta</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>El uniforme es obligatorio en servicio. Mantener conducta profesional frente a civiles y criminales.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>4. Corrupción</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Solo permitida con aprobación previa y narrativa coherente. Sin avales, será sancionado.</p></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="ems">
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head"><span>1. Neutralidad médica</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Los paramédicos nunca toman bandos. Se atiende primero al más grave sin importar su rol.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>2. Protocolo de atención</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Todo auxilio debe rolearse: evaluación, primeros auxilios, traslado al hospital y reporte.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>3. Acceso a zonas hostiles</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>En zonas activas, se solicita escolta policial antes de ingresar.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>4. Confidencialidad</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>La información médica del paciente es privada y no se comparte fuera del rol sanitario.</p></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="mafias">
+          <div class="accordion">
+            <div class="acc-item"><button class="acc-head"><span>1. Aprobación oficial</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Toda banda u organización criminal necesita ser registrada y aprobada por el staff con trasfondo completo.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>2. Guerra entre facciones</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Debe avisarse al staff y tener contexto IC. Los tiroteos random sin narrativa serán sancionados.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>3. Territorio</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>Cada banda tiene su zona. Invadir territorio enemigo debe ser justificado en rol.</p></div></div>
+            <div class="acc-item"><button class="acc-head"><span>4. Reclutamiento</span><i class="fa-solid fa-chevron-down"></i></button><div class="acc-body"><p>El ingreso a una banda requiere rol de prueba, no se reclutan nuevos miembros por Discord sin rol previo.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALERÍA ============ -->
+  <section class="section gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galería</span>
+        <h2>El mundo de El Cielo</h2>
+        <p class="lead">Momentos épicos capturados dentro del servidor. Cada escena, una historia única.</p>
+      </div>
+
+      <div class="gallery-grid reveal">
+        <div class="gallery-item gi-police" data-caption="Persecución policial en los bulevares de Los Santos">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Persecución policial</span>
+          </div>
+        </div>
+        <div class="gallery-item gi-ems" data-caption="EMS respondiendo a una emergencia en zona activa">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>EMS en acción</span>
+          </div>
+        </div>
+        <div class="gallery-item gi-night" data-caption="Vida nocturna en el corazón de Los Santos">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Vida nocturna</span>
+          </div>
+        </div>
+        <div class="gallery-item gi-race" data-caption="Carrera clandestina en el puerto industrial">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Carrera clandestina</span>
+          </div>
+        </div>
+        <div class="gallery-item gi-gang" data-caption="Tensión entre facciones en el barrio sur">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Guerra de facciones</span>
+          </div>
+        </div>
+        <div class="gallery-item gi-aerial" data-caption="Los Santos desde las alturas — El Cielo RP">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-expand"></i>
+            <span>Los Santos desde el cielo</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="gallery-note reveal"><i class="fa-solid fa-camera"></i> Pronto con capturas reales del servidor</p>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose"><i class="fa-solid fa-xmark"></i></button>
+      <div class="lightbox-content">
+        <div class="lightbox-img" id="lightboxImg"></div>
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DISCORD ============ -->
+  <section class="section discord-section" id="discord">
+    <div class="container">
+      <div class="discord-card reveal">
+        <div class="discord-glow"></div>
+        <div class="discord-content">
+          <div class="discord-icon-wrap">
+            <i class="fa-brands fa-discord"></i>
+          </div>
+          <h2>Únete a nuestro Discord</h2>
+          <p>
+            El corazón de El Cielo RP late en Discord. Whitelist, eventos, anuncios, soporte y toda
+            una comunidad esperando para recibirte. Tu próxima historia comienza con un clic.
+          </p>
+          <a href="https://discord.gg/" target="_blank" rel="noopener" class="btn btn-discord">
+            <i class="fa-brands fa-discord"></i> Entrar al Discord
+          </a>
+          <div class="discord-meta">
+            <span><i class="fa-solid fa-circle online"></i> +850 miembros conectados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REDES SOCIALES ============ -->
+  <section class="section socials-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Síguenos</span>
+        <h2>Nuestras redes</h2>
+        <p class="lead">Contenido, streams en vivo, highlights y lo mejor del rol en nuestras plataformas.</p>
+      </div>
+
+      <div class="socials-grid reveal">
+        <a href="https://twitch.tv/" target="_blank" rel="noopener" class="social-card twitch">
+          <i class="fa-brands fa-twitch"></i>
+          <span class="social-name">Twitch</span>
+          <span class="social-handle">@elcielorp</span>
+        </a>
+        <a href="https://kick.com/" target="_blank" rel="noopener" class="social-card kick">
+          <i class="fa-solid fa-k"></i>
+          <span class="social-name">Kick</span>
+          <span class="social-handle">/elcielorp</span>
+        </a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener" class="social-card tiktok">
+          <i class="fa-brands fa-tiktok"></i>
+          <span class="social-name">TikTok</span>
+          <span class="social-handle">@elcielorp</span>
+        </a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-card instagram">
+          <i class="fa-brands fa-instagram"></i>
+          <span class="social-name">Instagram</span>
+          <span class="social-handle">@elcielorp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APOYA / RANGOS ============ -->
+  <section class="section support-section" id="tienda">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Apoya el proyecto</span>
+        <h2>Rangos exclusivos</h2>
+        <p class="lead">Contribuye con el servidor y desbloquea beneficios únicos. Toda la información y los precios están en nuestro Discord.</p>
+      </div>
+
+      <div class="support-tiers reveal">
+        <div class="tier-badge">
+          <div class="tier-icon" style="--tc1:#7DD3FC;--tc2:#38BDF8"><i class="fa-solid fa-cloud"></i></div>
+          <span class="tier-name">VIP</span>
+          <ul class="tier-perks">
+            <li><i class="fa-solid fa-check"></i> Acceso prioritario</li>
+            <li><i class="fa-solid fa-check"></i> Rol en Discord</li>
+            <li><i class="fa-solid fa-check"></i> Chat exclusivo</li>
+            <li><i class="fa-solid fa-check"></i> Emoji personalizado</li>
+          </ul>
+        </div>
+
+        <div class="tier-badge featured-tier">
+          <div class="tier-icon" style="--tc1:#F59E0B;--tc2:#D97706"><i class="fa-solid fa-crown"></i></div>
+          <span class="tier-name">Premium</span>
+          <span class="tier-popular">Más popular</span>
+          <ul class="tier-perks">
+            <li><i class="fa-solid fa-check"></i> Todo lo de VIP</li>
+            <li><i class="fa-solid fa-check"></i> Slots de personaje extra</li>
+            <li><i class="fa-solid fa-check"></i> Vehículo exclusivo</li>
+            <li><i class="fa-solid fa-check"></i> Skins personalizadas</li>
+          </ul>
+        </div>
+
+        <div class="tier-badge">
+          <div class="tier-icon" style="--tc1:#C084FC;--tc2:#9333EA"><i class="fa-solid fa-dove"></i></div>
+          <span class="tier-name">Divino</span>
+          <ul class="tier-perks">
+            <li><i class="fa-solid fa-check"></i> Todo lo de Premium</li>
+            <li><i class="fa-solid fa-check"></i> Propiedad inicial gratis</li>
+            <li><i class="fa-solid fa-check"></i> Beta features</li>
+            <li><i class="fa-solid fa-check"></i> Avión exclusivo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="support-cta reveal">
+        <p><i class="fa-solid fa-lock-open"></i> Los precios y la compra se gestionan directamente en nuestro Discord</p>
+        <a href="https://discord.gg/" target="_blank" rel="noopener" class="btn btn-discord">
+          <i class="fa-brands fa-discord"></i> Ver rangos en Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#inicio" class="nav-logo">
+          <img src="assets/logo.png" alt="El Cielo RP" class="logo-img" />
+          <span class="logo-text">El Cielo <strong>RP</strong></span>
+        </a>
+        <p class="footer-tag">Donde cada historia encuentra su cielo.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre">Sobre el servidor</a></li>
+          <li><a href="#normativas">Normativas</a></li>
+          <li><a href="#tienda">Tienda</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Comunidad</h4>
+        <ul>
+          <li><a href="https://discord.gg/" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Discord</a></li>
+          <li><a href="https://twitch.tv/" target="_blank" rel="noopener"><i class="fa-brands fa-twitch"></i> Twitch</a></li>
+          <li><a href="https://kick.com/" target="_blank" rel="noopener"><i class="fa-solid fa-k"></i> Kick</a></li>
+          <li><a href="https://tiktok.com/" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Términos</a></li>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> El Cielo RP. Todos los derechos reservados. Proyecto sin afiliación oficial con Rockstar Games.</p>
+    </div>
+  </footer>
+
+  <!-- Botón volver arriba -->
+  <button id="toTop" class="to-top" aria-label="Volver arriba">
+    <i class="fa-solid fa-angle-up"></i>
+  </button>
+
+  <!-- VanillaTilt — efecto 3D en cards -->
+  <script src="https://unpkg.com/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
